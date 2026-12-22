@@ -45,8 +45,7 @@ object ExcelExporter {
         return file
     }
 
-    private fun clean(value: String): String = value.replace(";", ",").replace("
-", " ")
+    private fun clean(value: String): String = value.replace(";", ",").replace("\n", " ")
 
     fun shareOrPrintExcel(context: Context, file: File) {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)

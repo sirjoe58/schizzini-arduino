@@ -69,8 +69,7 @@ class DeviceClient {
         return try {
             val socket = btSocket ?: return DeviceStatus(ok = false, state = "OFFLINE", error = "Bluetooth non connesso")
             val writer = OutputStreamWriter(socket.outputStream)
-            writer.write(jsonBody + "
-")
+            writer.write(jsonBody + "\n")
             writer.flush()
             val line = BufferedReader(InputStreamReader(socket.inputStream)).readLine()
                 ?: return DeviceStatus(ok = false, state = "OFFLINE", error = "Nessuna risposta BT")
